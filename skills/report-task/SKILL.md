@@ -1,6 +1,6 @@
 ---
 name: report-task
-description: Use when a worker is about to hand results back to the orchestrator - fires even after a long discipline-skill run, reads the persisted request, and emits the response envelope so the protocol is never forgotten. The counterpart to intake-task; the last thing a worker does.
+description: Use when a dispatched worker is about to hand results back to the orchestrator - including after a long TDD or debugging run, or when blocked. The last thing a worker does before returning.
 ---
 
 <!-- riso-tech:orchestrator-split — new skill, no upstream counterpart -->

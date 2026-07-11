@@ -1,6 +1,6 @@
 ---
 name: intake-task
-description: Use when a worker session starts with a ROLE subagent header and a request JSON - parses the request envelope, adopts the named role persona and its boundaries, persists the request for later, reads input artifacts, then hands off to the named discipline skill. The entry point for every dispatched worker.
+description: Use when a worker session starts with a ROLE subagent header and a request JSON envelope - the first thing every dispatched worker does, before any task work begins.
 ---
 
 <!-- riso-tech:orchestrator-split — new skill, no upstream counterpart -->
