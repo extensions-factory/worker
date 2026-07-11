@@ -1,6 +1,6 @@
 {
-  "name": "superpowers",
-  "description": "Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques",
+  "name": "superpowers-worker",
+  "description": "Worker fork of Superpowers: role-side execution skills (TDD, debugging, verification) plus intake-task/report-task protocol. Dispatched by the orchestrator fork.",
   "version": "6.1.1",
   "author": {
     "name": "Jesse Vincent",
