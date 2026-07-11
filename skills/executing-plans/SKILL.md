@@ -38,6 +38,10 @@ After all tasks complete and verified:
 
 ## When to Stop and Ask for Help
 
+<!-- riso-tech:orchestrator-split START -->
+**As a dispatched worker, you never ask the human.** You execute one task brief from the request JSON, not a whole plan. When you would otherwise stop to ask, hand back instead: let `report-task` emit `status: blocked` with the specific question in `output.notes`. The orchestrator answers and re-requests.
+<!-- riso-tech:orchestrator-split END -->
+
 **STOP executing immediately when:**
 - Hit a blocker (missing dependency, test fails, instruction unclear)
 - Plan has critical gaps preventing starting

@@ -37,6 +37,10 @@ BEFORE claiming any status or expressing satisfaction:
 Skip any step = lying, not verifying
 ```
 
+<!-- riso-tech:orchestrator-split START -->
+**Worker evidence attaches to the response envelope.** Before `report-task` may set `status: done`, the verification evidence (commands run + observed output) is placed in `output.artifacts` and summarized in `output.notes`. No `done` without attached evidence.
+<!-- riso-tech:orchestrator-split END -->
+
 ## Common Failures
 
 | Claim | Requires | Not Sufficient |

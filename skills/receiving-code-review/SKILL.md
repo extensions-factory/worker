@@ -11,6 +11,10 @@ Code review requires technical evaluation, not emotional performance.
 
 **Core principle:** Verify before implementing. Ask before assuming. Technical correctness over social comfort.
 
+<!-- riso-tech:orchestrator-split START -->
+**Feedback arrives as a revision-request JSON from the orchestrator, not a human PR comment.** Evaluate it with the same rigor, then return the result via `report-task` (`status: done` when addressed, `needs_revision`/`blocked` otherwise) — never reply to a human directly.
+<!-- riso-tech:orchestrator-split END -->
+
 ## The Response Pattern
 
 ```
