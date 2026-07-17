@@ -1,7 +1,7 @@
 {
   "name": "superpowers-worker",
   "description": "Worker fork of Superpowers: role-side execution skills (TDD, debugging, verification) plus intake-task/report-task protocol. Dispatched by the orchestrator fork.",
-  "version": "6.5.0",
+  "version": "6.6.0",
   "author": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com"

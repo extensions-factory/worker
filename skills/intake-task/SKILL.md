@@ -29,7 +29,7 @@ The spawn prompt begins with `ROLE: subagent` followed by a request JSON built p
    - `data_analyst` — analyzes data and delivery metrics into findings; do not write production code.
    - `agile_coach` — coaches process improvement across teams; do not implement or decide product scope.
    - `stakeholder` — provides business context and feedback on Increments; do not implement or write requirements.
-3. **Persist** the whole request envelope to `.superpowers/worker-request.json`. This is how `report-task` recovers `from`, `to`, and `task_type` after a long run.
+3. **Persist** the whole request envelope to `.superpowers/<task>/turn-<turn>-request.json`, taking `task` and `turn` from the envelope (create the folder if needed). This is how `report-task` recovers `from`, `to`, and `task_type` after a long run. If the envelope is missing `task` or `turn`, use `unknown-task`/turn `1` — `report-task` will emit `status: blocked` for it.
 4. **Read** every path in `context.input_artifacts` from the working tree.
 5. **Hand off** to the discipline skill named in the request's `skill` field (e.g. `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `executing-plans`, `receiving-code-review`). Do the work under that skill.
 
