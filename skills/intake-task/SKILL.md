@@ -36,3 +36,5 @@ The spawn prompt begins with `ROLE: subagent` followed by a request JSON built p
 ## Boundaries
 
 The worker never asks the human and never spawns further agents. Unresolvable ambiguity is reported by `report-task` as `status: blocked`, not raised as a question.
+
+**Worker scope is write files + run tests.** Never run `git commit`, `git push`, or other privileged operations (installing dependencies, changing permissions, network access beyond the task) — git bookkeeping belongs to the orchestrator. If the environment denies an operation, do not retry or work around it: finish everything else, record the denial, and let `report-task` emit it in `output.blocked_ops`.

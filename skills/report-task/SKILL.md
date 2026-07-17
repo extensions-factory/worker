@@ -16,6 +16,7 @@ Self-triggers on the "about to hand work back to the orchestrator" condition —
    - `artifacts` — paths written / findings produced.
    - `status` — `done` (work complete, evidence attached), `needs_revision` (self-review found a gap), or `blocked` (ambiguity or missing input).
    - `notes` — evidence summary; for `blocked`, the specific question.
+   - `blocked_ops` — only when the environment denied an operation during the run: an array of `{op, reason}` (e.g. `{"op": "git commit", "reason": "sandbox denies write to .git"}`). A denied op does NOT force `status: blocked` — if everything else succeeded, report `done` with `blocked_ops` so the orchestrator routes just the residual op.
 3. **Validate**: write the response to `.superpowers/worker-response.json`, then run `node scripts/validate-message.mjs .superpowers/worker-response.json`. Fix any error before emitting.
 4. **Emit** the validated response JSON as the worker's final message. Nothing runs after this.
 
